@@ -1,0 +1,25 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+
+# Databases and user data
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
