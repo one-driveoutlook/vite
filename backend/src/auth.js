@@ -67,8 +67,10 @@ router.post("/login", async (req, res) => {
       user: publicUser(user)
     });
   } catch (error) {
-  console.error("Login error:", error.message);
-
+  console.error("Login error:", {
+    email: req.body?.email || "Unknown email",
+    message: error.message
+  });
   return res.status(500).json({
     error: "Unable to sign in."
   });
