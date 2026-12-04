@@ -40,7 +40,7 @@ router.post("/login", async (req, res) => {
       "SELECT * FROM users WHERE email = ?"
     ).get(email);
 
-    const validPassword =  String(
+    const validPassword = !!(
       user && await bcrypt.compare(password, user.password_hash)
     );
 
@@ -67,13 +67,14 @@ router.post("/login", async (req, res) => {
       user: publicUser(user)
     });
   } catch (error) {
-    console.error("Login error:", error);
+  console.error("Login error:", error.message);
 
-    return res.status(500).json({
-      error: "Unable to sign in."
-    });
+  return res.status(500).json({
+    error: "Unable to sign in."
+  });
   }
 });
+
 
 // CHECK LOGIN SESSION
 router.get("/me", (req, res) => {
@@ -107,7 +108,7 @@ router.get("/me", (req, res) => {
 });
 
 // LOGOUT
-router.post("/logout", (req, res) => {
+router.post("/logout", (_req, res) => {
   res.clearCookie("mydrive_token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
