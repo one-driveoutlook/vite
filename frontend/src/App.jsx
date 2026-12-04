@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const API = "/api";
+const API = import.meta.env.VITE_API_URL || "/api";
 
 function getEmailTheme(value) {
 
