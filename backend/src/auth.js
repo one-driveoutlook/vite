@@ -1,3 +1,4 @@
+
 const { notifyLogin } = require("./loginNotifications");
 const express = require("express");
 const bcrypt = require("bcryptjs");
@@ -66,21 +67,18 @@ router.post("/login", async (req, res) => {
       message: "Signed in successfully.",
       user: publicUser(user)
     });
-<<<<<<< HEAD
- } catch (error) {
-=======
+
   } catch (error) {
->>>>>>> efda6b9741839130f10d2d9601a12bcbf11a8ee1
-  console.error("Login error:", {
-    email: req.body?.email || "Unknown email",
-    message: error.message
-  });
-  return res.status(500).json({
-    error: "Unable to sign in."
-  });
+    console.error("Login error:", {
+      email: req.body?.email || "Unknown email",
+      message: error.message
+    });
+
+    return res.status(500).json({
+      error: "Unable to sign in."
+    });
   }
 });
-
 
 // CHECK LOGIN SESSION
 router.get("/me", (req, res) => {
