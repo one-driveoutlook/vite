@@ -18,16 +18,20 @@ app.set("trust proxy", 1);
 
 const PORT = process.env.PORT || 5000;
 
+
 const allowedOrigins = new Set([
   "http://localhost:5173",
   "http://localhost:5174",
-  "https://my-drive-livid.vercel.app",
   process.env.FRONTEND_URL
 ].filter(Boolean));
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.has(origin)) {
+    if (
+      !origin ||
+      allowedOrigins.has(origin) ||
+      /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin)
+    ) {
       return callback(null, true);
     }
 
